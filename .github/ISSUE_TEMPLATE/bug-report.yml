@@ -1,0 +1,34 @@
+name: Theme issue
+description: A color, surface or wallpaper that looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: Which app or surface, and what you expected to see.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install Emerald Case?
+      description: Marketplace installs do not include the shell overrides, so this changes what you should see.
+      options:
+        - From the repository URL (omarchy theme install https://github.com/…)
+        - From the marketplace by name (omarchy theme install emerald-case)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Omarchy version
+      description: Output of `omarchy version`.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here. Crop out anything personal.
