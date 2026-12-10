@@ -4,8 +4,15 @@ Notable changes to Emerald Case. The Omarchy marketplace follows this repository
 
 ## Unreleased
 
+### Added
+
+- Dual licensing. MIT continues to cover the configuration, code, scripts and documentation. `LICENSE-ARTWORK` adds CC BY 4.0 for the wallpapers and Emerald Case's own graphics, to the extent rights exist. Attribution: Jorge Antonio Del Aguila — Emerald Case (2026).
+- `LICENSE` keeps the standard MIT text and adds a scope notice that links to CC BY 4.0, because marketplace installs may include `LICENSE` but not `LICENSE-ARTWORK`.
+
 ### Changed
 
+- The extras' Starship install now checks the source, writes and verifies a uniquely named backup before touching your prompt, never overwrites existing backups or leaves a bad one behind, aborts cleanly on failure, and does nothing if the prompt is already installed. Rollback verifies the restored file before restarting the shell.
+- `README.md` and `MEDIA.md` explain the dual license, the use of OpenAI image generation, and what neither license covers.
 - Replaced `preview.png` with a real Omarchy 4.6.1 screenshot taken with only the files a marketplace install receives: Neovim with sample code and a terminal showing the ANSI palette over *Lonely Road*.
 - Added a gallery of real screenshots of the full theme, captioned with the overrides and extras each one uses.
 - Made the extras' Starship and ble.sh instructions safe to repeat: timestamped backups that never overwrite existing ones, support for users without a previous Starship config, and clear paths.

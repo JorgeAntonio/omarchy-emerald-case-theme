@@ -19,3 +19,27 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Scope of this license
+
+The MIT License above covers the theme configuration, source code, scripts
+and documentation of Emerald Case.
+
+It does not cover the artwork. The wallpapers in backgrounds/, preview.png and
+the images in docs/assets/ are licensed, to the extent they are protected by
+copyright, under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+Attribution: Jorge Antonio Del Aguila — Emerald Case (2026)
+
+The wallpapers were generated with OpenAI image generation (ChatGPT) under the
+creative direction of Jorge Antonio Del Aguila. No exclusive rights are claimed
+in elements that are not protected by copyright. Third-party trademarks, logos,
+icons, typefaces and user-interface elements are not covered by either license.
+
+The full CC BY 4.0 text and details are in LICENSE-ARTWORK in the repository:
+https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/LICENSE-ARTWORK

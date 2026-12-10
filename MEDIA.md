@@ -21,7 +21,7 @@ Wallpapers included in the public repository should:
 | `03-investigation-ring.png` | 1672×941 | Same |
 | `04-dashboard-ring.png` | 1672×941 | Same |
 
-The wallpapers keep their embedded C2PA content credentials, which identify them as AI-generated. They contain no location data or personal metadata.
+The wallpapers keep their embedded C2PA content credentials, which identify them as AI-generated; keep them when re-encoding. They contain no location data or personal metadata.
 
 ## Preview (`preview.png`)
 
@@ -41,13 +41,26 @@ Used only by the README and the GitHub social preview. None of these files are i
 
 Noto Serif and JetBrains Mono are licensed under the SIL Open Font License; the wordmark is rendered to pixels and no font files are redistributed.
 
-## License status
+## License
 
-The [MIT License](LICENSE) in this repository covers the theme configuration and repository text. The README says so, but `LICENSE` itself does not say whether the images are included.
+Emerald Case uses two licenses:
 
-**No license has been declared yet for the wallpapers, `preview.png` or the documentation artwork.** Until the owner decides, they are distributed only as part of this theme, through the repository and Omarchy's installers, and no further reuse permission is implied.
+- **MIT** ([`LICENSE`](LICENSE)) covers the theme configuration, source code, scripts and documentation.
+- **CC BY 4.0** ([`LICENSE-ARTWORK`](LICENSE-ARTWORK), [official page](https://creativecommons.org/licenses/by/4.0/)) covers the wallpapers in `backgrounds/`, `preview.png`, the screenshots and the images in `docs/assets/`, to the extent they are protected by copyright.
 
-This decision is the repository owner's alone. The options include applying MIT to the images explicitly, choosing a separate license (for example a Creative Commons license), or reserving rights while allowing redistribution with the theme. Whatever is chosen should account for the terms of the image generator and for the AI-generated nature of the wallpapers.
+Attribution: **Jorge Antonio Del Aguila — Emerald Case (2026)**.
+
+### AI-generated wallpapers
+
+The four wallpapers were generated with OpenAI image generation (ChatGPT) specifically for Emerald Case, under the creative direction of Jorge Antonio Del Aguila. Their embedded C2PA content credentials stay in the files and must not be stripped.
+
+AI-generated images may not be protected by copyright in every jurisdiction. No exclusive rights are claimed in any element that is not protected; CC BY 4.0 applies only to the extent rights exist.
+
+### Not covered
+
+Neither license extends to third-party trademarks, logos, names, icons, typefaces, user-interface elements or software. That includes the Omarchy, Hyprland and Neovim interfaces and the application icons visible in screenshots, the fonts used in the banner, and any franchise referenced in the README.
+
+Marketplace installs may include only `LICENSE`, not `LICENSE-ARTWORK`, so `LICENSE` repeats the artwork notice and links to the official CC BY 4.0 page.
 
 ## Checklist for new images
 

@@ -104,6 +104,8 @@ Installing by name (`omarchy theme install emerald-case`) requires an Omarchy re
 | `shell.*.toml` | Bar, launcher, menu, notification, popup, tooltip, controls, lock, polkit, image picker and border tuning | Yes | No: generated from `colors.toml` |
 | `chromium.theme` | Deep charcoal-green tint for Chromium, Brave and Chrome | Yes | No: generated from `colors.toml` |
 | `extras/` | Optional add-ons, applied by hand | Cloned, never applied | No |
+| `LICENSE` | MIT text plus the artwork license notice | Yes | Yes |
+| `LICENSE-ARTWORK` | Full CC BY 4.0 text for the artwork | Yes | No: `LICENSE` links to it |
 
 ## Optional extras
 
@@ -125,4 +127,13 @@ Found a color that looks off, or a surface the theme does not cover? [Open an is
 
 ## License
 
-Theme configuration and repository text are released under the [MIT License](LICENSE). No separate license has been declared for the wallpapers and other artwork yet; see [MEDIA.md](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/MEDIA.md) for their provenance. Changes are tracked in [CHANGELOG.md](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/CHANGELOG.md).
+Emerald Case uses two licenses:
+
+| What | License |
+| --- | --- |
+| Theme configuration, source code, scripts and documentation | [MIT](LICENSE) |
+| Wallpapers, `preview.png`, screenshots and the images in `docs/assets/`, to the extent they are protected by copyright | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([full text](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/LICENSE-ARTWORK)) |
+
+Attribution for the artwork: **Jorge Antonio Del Aguila — Emerald Case (2026)**.
+
+The wallpapers were generated with OpenAI image generation (ChatGPT) specifically for Emerald Case, under the creative direction of Jorge Antonio Del Aguila, and keep their C2PA content credentials. No exclusive rights are claimed in elements that are not protected by copyright. Third-party trademarks, logos, icons, typefaces and interface elements, including those visible in screenshots, are covered by neither license. The `LICENSE` file, which every install includes, repeats this notice. Provenance details are in [MEDIA.md](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/MEDIA.md), and changes are tracked in [CHANGELOG.md](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/CHANGELOG.md).

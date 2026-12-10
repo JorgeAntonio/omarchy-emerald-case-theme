@@ -39,30 +39,85 @@ EXTRAS=~/.config/omarchy/themes/emerald-case/extras
 - a red failure state;
 - no redundant clean-state checkmark.
 
-Starship reads `~/.config/starship.toml`, which Omarchy sets up for you. Install the Emerald Case prompt, keeping a timestamped copy of your current one. Existing backups are never overwritten, and running it again does not back up the Emerald Case prompt itself:
+Starship reads `~/.config/starship.toml`, which Omarchy sets up for you. The install below:
+
+- checks that `$EXTRAS/starship.toml` exists and is readable before touching anything;
+- does nothing if the Emerald Case prompt is already installed, so running it twice is safe;
+- if you have a prompt, copies it to a new, uniquely named backup, refuses to overwrite any existing file, and verifies the copy;
+- stops without changing your prompt if the backup cannot be created or verified;
+- works when you have no prompt yet;
+- restarts the shell only after everything succeeded.
 
 ```bash
-mkdir -p ~/.config
-if [ -f ~/.config/starship.toml ] && ! cmp -s ~/.config/starship.toml "$EXTRAS/starship.toml"; then
-  cp -n ~/.config/starship.toml ~/.config/starship.toml.emerald-case-backup-$(date +%Y%m%d-%H%M%S)
-fi
-cp "$EXTRAS/starship.toml" ~/.config/starship.toml
-exec bash
+(
+  set -eu
+  fail() { echo "Emerald Case: $*" >&2; exit 1; }
+  src="${EXTRAS:-}/starship.toml"
+  dest="$HOME/.config/starship.toml"
+
+  [ -n "${EXTRAS:-}" ] || fail "EXTRAS is not set. See 'Where the files are' above."
+  [ -f "$src" ] && [ -r "$src" ] || fail "cannot read $src. Check EXTRAS."
+
+  if [ -f "$dest" ] && cmp -s "$src" "$dest"; then
+    echo "Emerald Case: the prompt is already installed. Nothing changed."
+    exit 0
+  fi
+
+  mkdir -p "$HOME/.config" || fail "cannot create $HOME/.config."
+
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    base="$dest.emerald-case-backup-$(date +%Y%m%d-%H%M%S)"
+    backup="$base"; n=1
+    while [ -e "$backup" ] || [ -L "$backup" ]; do backup="$base-$n"; n=$((n + 1)); done
+    # Write and verify a private copy first, then link it into place:
+    # ln never overwrites an existing file, and a bad copy is never kept.
+    part=$(mktemp "$dest.emerald-case-partial.XXXXXX" 2>/dev/null) \
+      || fail "could not create the backup in $HOME/.config. Your prompt was not changed."
+    if ! cat "$dest" > "$part"; then
+      rm -f "$part"; fail "could not create the backup $backup. Your prompt was not changed."
+    fi
+    if ! cmp -s "$dest" "$part"; then
+      rm -f "$part"; fail "the backup does not match your prompt. Your prompt was not changed."
+    fi
+    if ! ln "$part" "$backup" 2>/dev/null; then
+      rm -f "$part"; fail "could not create the backup $backup. Your prompt was not changed."
+    fi
+    rm -f "$part"
+    echo "Emerald Case: your prompt was backed up to $backup"
+  fi
+
+  tmp="$dest.emerald-case-tmp.$$"
+  cp "$src" "$tmp" && mv -f "$tmp" "$dest" \
+    || { rm -f "$tmp"; fail "could not write $dest. Your backup, if any, is intact."; }
+  cmp -s "$src" "$dest" || fail "$dest does not match $src after copying."
+  echo "Emerald Case: prompt installed."
+) && exec bash
 ```
 
-Rollback:
+Rollback restores your most recent backup or, if the install never made one, Omarchy's default prompt. It checks the result before restarting the shell and never deletes a backup:
 
 ```bash
-# Restore your most recent backup, if the install made one…
-latest=$(ls -t ~/.config/starship.toml.emerald-case-backup-* 2>/dev/null | head -n 1)
-if [ -n "$latest" ]; then
-  cp "$latest" ~/.config/starship.toml
-else
-  # …otherwise go back to Omarchy's default prompt.
-  cp "${OMARCHY_PATH:-/usr/share/omarchy}/config/starship.toml" ~/.config/starship.toml
-fi
-exec bash
+(
+  set -eu
+  fail() { echo "Emerald Case: $*" >&2; exit 1; }
+  dest="$HOME/.config/starship.toml"
+
+  latest=$(ls -1d "$dest".emerald-case-backup-* 2>/dev/null | sort -V | tail -n 1 || true)
+  restore="${latest:-${OMARCHY_PATH:-/usr/share/omarchy}/config/starship.toml}"
+  [ -f "$restore" ] && [ -r "$restore" ] \
+    || fail "no backup found and cannot read Omarchy's default prompt at $restore."
+
+  mkdir -p "$HOME/.config" || fail "cannot create $HOME/.config."
+  tmp="$dest.emerald-case-tmp.$$"
+  cp "$restore" "$tmp" && mv -f "$tmp" "$dest" \
+    || { rm -f "$tmp"; fail "could not write $dest. $restore is untouched."; }
+  cmp -s "$restore" "$dest" \
+    || fail "$dest does not match $restore after restoring. $restore is untouched."
+  echo "Emerald Case: restored $restore"
+) && exec bash
 ```
+
+Backups are named `starship.toml.emerald-case-backup-<date>-<time>` and are never removed automatically. Delete old ones yourself when you no longer need them.
 
 ## ble.sh command highlighting
 
