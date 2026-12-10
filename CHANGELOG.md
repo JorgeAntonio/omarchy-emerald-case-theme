@@ -4,6 +4,12 @@ Notable changes to Emerald Case. The Omarchy marketplace follows this repository
 
 ## Unreleased
 
+Nothing yet.
+
+## [1.0.0](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/releases/tag/v1.0.0) — 2026-12-10
+
+First stable release.
+
 ### Added
 
 - Dual licensing. MIT continues to cover the configuration, code, scripts and documentation. `ARTWORK-CC-BY-4.0.txt` adds CC BY 4.0 for the wallpapers and Emerald Case's own graphics, to the extent rights exist. Attribution: Jorge Antonio Del Aguila — Emerald Case (2026). The CC BY 4.0 text lives in `ARTWORK-CC-BY-4.0.txt`, deliberately not named `LICENSE-*`: GitHub treats any root file with "license" in its name as a second license and stops reporting MIT.
