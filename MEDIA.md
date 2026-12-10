@@ -60,7 +60,7 @@ AI-generated images may not be protected by copyright in every jurisdiction. No 
 
 Neither license extends to third-party trademarks, logos, names, icons, typefaces, user-interface elements or software. That includes the Omarchy, Hyprland and Neovim interfaces and the application icons visible in screenshots, the fonts used in the banner, and any franchise referenced in the README.
 
-Marketplace installs may include only `LICENSE`, not `LICENSE-ARTWORK`, so `LICENSE` repeats the artwork notice and links to the official CC BY 4.0 page.
+Marketplace installs include `LICENSE` and `README.md` but not `LICENSE-ARTWORK`. `LICENSE` keeps only the standard MIT text, so that GitHub and the theme registry keep recognizing it as MIT. The README's License section therefore carries the artwork notice, the attribution and the official CC BY 4.0 link.
 
 ## Checklist for new images
 

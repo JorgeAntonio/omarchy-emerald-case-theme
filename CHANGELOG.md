@@ -7,7 +7,7 @@ Notable changes to Emerald Case. The Omarchy marketplace follows this repository
 ### Added
 
 - Dual licensing. MIT continues to cover the configuration, code, scripts and documentation. `LICENSE-ARTWORK` adds CC BY 4.0 for the wallpapers and Emerald Case's own graphics, to the extent rights exist. Attribution: Jorge Antonio Del Aguila — Emerald Case (2026).
-- `LICENSE` keeps the standard MIT text and adds a scope notice that links to CC BY 4.0, because marketplace installs may include `LICENSE` but not `LICENSE-ARTWORK`.
+- `LICENSE` stays the unmodified MIT text, so GitHub and the theme registry keep detecting MIT. The README, which marketplace installs include, carries the artwork notice and the official CC BY 4.0 link.
 
 ### Changed
 
