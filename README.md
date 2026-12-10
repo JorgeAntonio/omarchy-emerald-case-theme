@@ -105,7 +105,7 @@ Installing by name (`omarchy theme install emerald-case`) requires an Omarchy re
 | `chromium.theme` | Deep charcoal-green tint for Chromium, Brave and Chrome | Yes | No: generated from `colors.toml` |
 | `extras/` | Optional add-ons, applied by hand | Cloned, never applied | No |
 | `LICENSE` | Standard MIT text for configuration, code, scripts and docs | Yes | Yes |
-| `LICENSE-ARTWORK` | Full CC BY 4.0 text for the artwork | Yes | No: this README carries the artwork notice and the official link |
+| `ARTWORK-CC-BY-4.0.txt` | Full CC BY 4.0 text for the artwork | Yes | No: this README carries the artwork notice and the official link |
 
 ## Optional extras
 
@@ -132,7 +132,7 @@ Emerald Case uses two licenses:
 | What | License |
 | --- | --- |
 | Theme configuration, source code, scripts and documentation | [MIT](LICENSE) |
-| Wallpapers, `preview.png`, screenshots and the images in `docs/assets/`, to the extent they are protected by copyright | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([full text](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/LICENSE-ARTWORK)) |
+| Wallpapers, `preview.png`, screenshots and the images in `docs/assets/`, to the extent they are protected by copyright | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([full text](https://github.com/JorgeAntonio/omarchy-emerald-case-theme/blob/main/ARTWORK-CC-BY-4.0.txt)) |
 
 Attribution for the artwork: **Jorge Antonio Del Aguila — Emerald Case (2026)**.
 

@@ -46,7 +46,7 @@ Noto Serif and JetBrains Mono are licensed under the SIL Open Font License; the 
 Emerald Case uses two licenses:
 
 - **MIT** ([`LICENSE`](LICENSE)) covers the theme configuration, source code, scripts and documentation.
-- **CC BY 4.0** ([`LICENSE-ARTWORK`](LICENSE-ARTWORK), [official page](https://creativecommons.org/licenses/by/4.0/)) covers the wallpapers in `backgrounds/`, `preview.png`, the screenshots and the images in `docs/assets/`, to the extent they are protected by copyright.
+- **CC BY 4.0** ([`ARTWORK-CC-BY-4.0.txt`](ARTWORK-CC-BY-4.0.txt), [official page](https://creativecommons.org/licenses/by/4.0/)) covers the wallpapers in `backgrounds/`, `preview.png`, the screenshots and the images in `docs/assets/`, to the extent they are protected by copyright.
 
 Attribution: **Jorge Antonio Del Aguila — Emerald Case (2026)**.
 
@@ -60,7 +60,7 @@ AI-generated images may not be protected by copyright in every jurisdiction. No 
 
 Neither license extends to third-party trademarks, logos, names, icons, typefaces, user-interface elements or software. That includes the Omarchy, Hyprland and Neovim interfaces and the application icons visible in screenshots, the fonts used in the banner, and any franchise referenced in the README.
 
-Marketplace installs include `LICENSE` and `README.md` but not `LICENSE-ARTWORK`. `LICENSE` keeps only the standard MIT text, so that GitHub and the theme registry keep recognizing it as MIT. The README's License section therefore carries the artwork notice, the attribution and the official CC BY 4.0 link.
+Marketplace installs include `LICENSE` and `README.md` but not `ARTWORK-CC-BY-4.0.txt`. `LICENSE` keeps only the standard MIT text, so that GitHub and the theme registry keep recognizing it as MIT. The README's License section therefore carries the artwork notice, the attribution and the official CC BY 4.0 link.
 
 ## Checklist for new images
 
