@@ -14,6 +14,19 @@ Everything below is opt-in, with a matching way to undo it.
 | `sync-apps.sh` | Re-applies the theme and syncs Zed through Omazed |
 | `APPS.md` | Notes on Chromium-family browsers, Zed, Neovim and Foot |
 
+## Where the files are
+
+The commands below read the extras from `EXTRAS`. Set it once per shell:
+
+```bash
+# Installed from the repository URL: Omarchy keeps the clone here.
+EXTRAS=~/.config/omarchy/themes/emerald-case/extras
+
+# Installed from the marketplace, or not installed: clone the repository first.
+# git clone https://github.com/JorgeAntonio/omarchy-emerald-case-theme ~/src/emerald-case
+# EXTRAS=~/src/emerald-case/extras
+```
+
 ## Starship prompt
 
 `starship.toml` adds an Emerald Case prompt with:
@@ -26,18 +39,28 @@ Everything below is opt-in, with a matching way to undo it.
 - a red failure state;
 - no redundant clean-state checkmark.
 
-To try it safely:
+Starship reads `~/.config/starship.toml`, which Omarchy sets up for you. Install the Emerald Case prompt, keeping a timestamped copy of your current one. Existing backups are never overwritten, and running it again does not back up the Emerald Case prompt itself:
 
 ```bash
-cp ~/.config/starship.toml ~/.config/starship.toml.backup
-cp extras/starship.toml ~/.config/starship.toml
+mkdir -p ~/.config
+if [ -f ~/.config/starship.toml ] && ! cmp -s ~/.config/starship.toml "$EXTRAS/starship.toml"; then
+  cp -n ~/.config/starship.toml ~/.config/starship.toml.emerald-case-backup-$(date +%Y%m%d-%H%M%S)
+fi
+cp "$EXTRAS/starship.toml" ~/.config/starship.toml
 exec bash
 ```
 
 Rollback:
 
 ```bash
-mv ~/.config/starship.toml.backup ~/.config/starship.toml
+# Restore your most recent backup, if the install made one…
+latest=$(ls -t ~/.config/starship.toml.emerald-case-backup-* 2>/dev/null | head -n 1)
+if [ -n "$latest" ]; then
+  cp "$latest" ~/.config/starship.toml
+else
+  # …otherwise go back to Omarchy's default prompt.
+  cp "${OMARCHY_PATH:-/usr/share/omarchy}/config/starship.toml" ~/.config/starship.toml
+fi
 exec bash
 ```
 
@@ -55,13 +78,13 @@ exec bash
 - comments → muted gray-green;
 - invalid arguments → urgent red.
 
-It is designed to be sourced from your existing `~/.blerc` instead of replacing it.
+It needs [ble.sh](https://github.com/akinomyoga/ble.sh) to already be installed and loaded by your shell. It adds one `source` line to `~/.blerc` (created if missing) instead of replacing your configuration, and running it twice does not add the line again.
 
 Install:
 
 ```bash
 mkdir -p ~/.config/emerald-case
-cp extras/blerc ~/.config/emerald-case/blerc
+cp "$EXTRAS/blerc" ~/.config/emerald-case/blerc
 grep -qxF 'source ~/.config/emerald-case/blerc' ~/.blerc 2>/dev/null || \
   echo 'source ~/.config/emerald-case/blerc' >> ~/.blerc
 exec bash
@@ -70,7 +93,7 @@ exec bash
 Remove:
 
 ```bash
-sed -i '\|source ~/.config/emerald-case/blerc|d' ~/.blerc
+[ -f ~/.blerc ] && sed -i '\|^source ~/.config/emerald-case/blerc$|d' ~/.blerc
 rm -f ~/.config/emerald-case/blerc
 exec bash
 ```
@@ -79,10 +102,8 @@ exec bash
 
 `sync-apps.sh` is a convenience wrapper. It runs `omarchy theme set emerald-case` and, if Omazed is installed, `omazed sync` so Zed picks up the palette. It changes no files of its own and makes no network requests.
 
-If you installed the theme from the repository URL, Omarchy keeps the clone in `~/.config/omarchy/themes/emerald-case`:
-
 ```bash
-bash ~/.config/omarchy/themes/emerald-case/extras/sync-apps.sh
+bash "$EXTRAS/sync-apps.sh"
 ```
 
 The theme registry reports this file as `NON_THEME_PAYLOAD`. That is expected: scripts stay in the repository, and marketplace installs never download them.
