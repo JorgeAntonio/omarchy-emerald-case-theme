@@ -1,6 +1,6 @@
 # Media provenance
 
-Emerald Case is designed for public distribution as an Omarchy theme.
+Emerald Case is distributed publicly as an Omarchy theme. This file records where every image in the repository comes from.
 
 ## Release artwork policy
 
@@ -10,18 +10,42 @@ Wallpapers included in the public repository should:
 - avoid official HBO/DC/Warner Bros. logos and title treatments;
 - avoid character likenesses and copied production stills;
 - avoid reproducing distinctive franchise props as the primary subject;
-- preserve the rural cosmic-noir direction through lighting, composition, color, weather, roads, fields, and environmental storytelling instead.
+- carry the rural cosmic-noir direction through lighting, composition, color, weather, roads, fields and environmental storytelling.
 
-## Current assets
+## Wallpapers (`backgrounds/`)
 
-The first wallpaper set was generated specifically for this project with OpenAI image generation under user direction.
+| File | Size | Source |
+| --- | --- | --- |
+| `01-rural-sky.png` | 1672×941 | Generated for this project with OpenAI image generation under the author's direction |
+| `02-lonely-road.png` | 1672×941 | Same |
+| `03-investigation-ring.png` | 1672×941 | Same |
+| `04-dashboard-ring.png` | 1672×941 | Same |
 
-Before registry submission, every shipped image should be checked for:
+The wallpapers keep their embedded C2PA content credentials, which identify them as AI-generated. They contain no location data or personal metadata.
 
-- dimensions and file size;
-- desktop crop behavior;
-- metadata/privacy;
-- redistribution suitability;
-- visual consistency with the active palette.
+## Preview (`preview.png`)
 
-The final `preview.png` must be a real screenshot of Emerald Case running in Omarchy, not a wallpaper mockup.
+A real 2560×1440 screenshot of Emerald Case running on Omarchy, with `02-lonely-road.png` as the wallpaper. It is not a mockup. Omarchy's theme picker and the theme registry both show this file, so a replacement must also be a real screenshot of the theme.
+
+## Documentation artwork (`docs/assets/`)
+
+Used only by the README and the GitHub social preview. None of these files are installed with the theme.
+
+| File | How it was made |
+| --- | --- |
+| `banner.jpg` | Crop of `02-lonely-road.png` with the Emerald Case wordmark set in Noto Serif Light and JetBrains Mono |
+| `social-preview.jpg` | 1280×640 version of the banner for GitHub's social preview |
+| `palette.svg` | Generated from the values in `colors.toml` |
+| `wallpapers/*.jpg` | 800 px wide thumbnails of the files in `backgrounds/` |
+
+Noto Serif and JetBrains Mono are licensed under the SIL Open Font License; the wordmark is rendered to pixels and no font files are redistributed.
+
+## Checklist for new images
+
+Before adding or replacing an image, check:
+
+- dimensions and file size (the registry warns above 8 MB per wallpaper and 25 MB in total);
+- how it crops on 16:9 and 16:10 displays;
+- metadata and privacy;
+- whether it can be redistributed;
+- how well it matches the active palette.
