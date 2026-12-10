@@ -25,7 +25,7 @@ The wallpapers keep their embedded C2PA content credentials, which identify them
 
 ## Preview (`preview.png`)
 
-A real 2560×1440 screenshot of Emerald Case running on Omarchy, with `02-lonely-road.png` as the wallpaper. It is not a mockup. Omarchy's theme picker and the theme registry both show this file, so a replacement must also be a real screenshot of the theme.
+A real 2560×1440 screenshot of Emerald Case running on Omarchy 4.6.1, with `02-lonely-road.png` as the wallpaper, Neovim, fastfetch and a shell using `extras/starship.toml`. It was captured with `grim` from a clean workspace, with no hostname, username or personal windows in view. It is not a mockup. Omarchy's theme picker and the theme registry both show this file, so a replacement must also be a real screenshot of the theme.
 
 ## Documentation artwork (`docs/assets/`)
 
@@ -37,6 +37,7 @@ Used only by the README and the GitHub social preview. None of these files are i
 | `social-preview.jpg` | 1280×640 version of the banner for GitHub's social preview |
 | `palette.svg` | Generated from the values in `colors.toml` |
 | `wallpapers/*.jpg` | 800 px wide thumbnails of the files in `backgrounds/` |
+| `screenshots/*` | Real `grim` captures of Emerald Case on Omarchy 4.6.1, resized or cropped, otherwise unedited |
 
 Noto Serif and JetBrains Mono are licensed under the SIL Open Font License; the wordmark is rendered to pixels and no font files are redistributed.
 

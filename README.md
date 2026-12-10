@@ -12,7 +12,7 @@ Most of the desktop stays charcoal, near-black, and desaturated gray-green. Emer
 
 ![Emerald Case running on Omarchy](preview.png)
 
-<sub>Real screenshot of Emerald Case on an Omarchy desktop at 2560×1440.</sub>
+<sub>Real screenshot of Emerald Case on Omarchy 4.6.1 at 2560×1440: Neovim, fastfetch and a shell with the optional Starship prompt.</sub>
 
 ## Highlights
 
@@ -21,6 +21,17 @@ Most of the desktop stays charcoal, near-black, and desaturated gray-green. Emer
 - **A livelier terminal.** The ANSI palette is more colorful than the shell surfaces: steel-teal directories, emerald executables, cyan links, amber warnings, muted red errors.
 - **Tuned shell surfaces.** Hand-tuned overrides for the top bar, launcher, menus, notifications, popups, tooltips, controls, lock screen, authentication dialogs and image picker.
 - **Four original wallpapers** in the same rural cosmic-noir world.
+
+## Screenshots
+
+Every image below is an unedited capture of Emerald Case running on Omarchy 4.6.1, scaled down for the page.
+
+| | |
+| --- | --- |
+| ![Omarchy menu](docs/assets/screenshots/menu.jpg) | ![App launcher](docs/assets/screenshots/launcher.jpg) |
+| **Omarchy menu** with the emerald selection state | **App launcher** |
+| ![Wallpaper picker](docs/assets/screenshots/wallpaper-picker.jpg) | ![Terminal palette](docs/assets/screenshots/terminal.png) |
+| **Wallpaper picker** with the bright emerald frame | **Foot** showing the ANSI palette and a Git diff |
 
 ## Palette
 
